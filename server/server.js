@@ -22,6 +22,10 @@ app.use('/api', generalLimiter, apiRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-app.listen(config.port, () => {
-  console.log(`Saarthi AI API running on port ${config.port} (${config.nodeEnv})`);
-});
+if (!process.env.VERCEL) {
+  app.listen(config.port, () => {
+    console.log(`Saarthi AI API running on port ${config.port} (${config.nodeEnv})`);
+  });
+}
+
+export default app;
